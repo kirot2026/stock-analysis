@@ -30,7 +30,7 @@ while True:
        #5画图（图一价格+MA5，图二成交量，图三涨跌幅）
        drawCharts.draw_charts(stock_df)
        #6保存数据至json文件
-       results={"基本信息":basic_result,"涨跌分析":change_result,"成交量分析":volume_result,"最新行情":latest_result}
+       results={"股票名称":stock_name,"基本信息":basic_result,"涨跌分析":change_result,"成交量分析":volume_result,"最新行情":latest_result}
        saveData.save_json(results,'analysisData.json')
     elif num==2:
         df=loadData.load_data('stockData.csv')
