@@ -6,7 +6,8 @@ import analyzeVolume
 import analyzeLatest
 import drawCharts
 import saveData
-import matplotlib.pyplot as plt
+import compare_stock
+
 print("="*20)
 a="股票历史行情分析系统"
 print("1.分析单只股票\n2.比较股票\n3.退出")
@@ -33,11 +34,6 @@ while True:
        saveData.save_json(results,'analysisData.json')
     elif num==2:
         df=loadData.load_data('stockData.csv')
-        for stock,group in df.groupby("stock"):
-            group['change_price']=group['price']-group['price'].shift(1)
-            group['pct_change']=group['change_price']/group['price'].shift(1)
-            plt.plot(group["date"],group["pct_change"],label=stock) 
-        plt.legend()
-        plt.show()
+        df=compare_stock.compare_stock(df)
     elif num==3:
         break

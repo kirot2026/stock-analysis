@@ -13,3 +13,4 @@ __pycache__/saveData.cpython-311.pyc
 __pycache__/loadData.cpython-311.pyc
 .gitignore
 __pycache__/analyzeVolume.cpython-311.pyc
+__pycache__/compare_stock.cpython-311.pyc
