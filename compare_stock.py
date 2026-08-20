@@ -27,10 +27,8 @@ def compare_stock(df):
     plt.legend()
     plt.show()
     rate_df=pd.DataFrame({'股票名称':name_list,'区间收益率':rate_list,'平均成交量':volume_list})
-    sorted_df=rate_df.sort_values('区间收益率',ascending=False)
-    print(sorted_df)
-    result={}
-    result['股票名称']=name_list
-    result['区间收益率']=rate_list
-    result['平均成交量']=volume_list
+    rate_df=rate_df.sort_values('区间收益率',ascending=False).reset_index(drop=True)
+    rate_df["排名"] = rate_df.index + 1
+    rate_df=rate_df[['排名','股票名称','区间收益率','平均成交量']]
+    result=rate_df.to_dict('records')
     return df,result
