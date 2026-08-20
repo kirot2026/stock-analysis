@@ -2,7 +2,7 @@ import matplotlib.pyplot as plt
 plt.rcParams["font.sans-serif"] = ["Arial Unicode MS"]
 plt.rcParams["axes.unicode_minus"] = False
 def draw_charts(df):
-    fig,axes=plt.subplots(3,1)
+    fig,axes=plt.subplots(3,1,figsize=(15,6))
     axes[0].plot(df["date"],df["price"],label='股价')
     axes[0].plot(df["date"],df['MA5'],label='MA5')
     axes[0].legend()
