@@ -1,13 +1,30 @@
 import matplotlib.pyplot as plt
 import pandas as pd 
+plt.rcParams["font.sans-serif"] = ["Arial Unicode MS"]
+plt.rcParams["axes.unicode_minus"] = False
+
 def compare_stock(df):
     df['previous_price']=df.groupby('stock')['price'].shift(1)
-    df['change']=df['price']-df['previous_price']
-    df['per_change']=df['change']/df['previous_price']
-    df=df[['date','stock','price','volume','change','per_change']]
-    for stock,group in df.groupby("stock"):
-        plt.plot(group["date"],group['per_change'],label=stock) 
-        plt.axhline(0,linestyle='--')
+    df['price_change']=df['price']-df['previous_price']
+    df['per_change']=df['price_change']/df['previous_price']
+    df=df[['date','stock','price','volume','previous_price','price_change','per_change']]
+    rate_list=[]
+    name_list=[]
+    volume_list=[]
+    for stock,group in df.groupby('stock'):
+        name_list.append(stock)
+        yield_rate=float((group['price'].iloc[-1]-group['price'].iloc[0])/group['price'].iloc[0])
+        rate_list.append(yield_rate)
+        average_volume=group['volume'].mean()
+        volume_list.append(average_volume)
+        plt.plot(group['date'],group['per_change'],label=stock)
     plt.legend()
     plt.show()
-    return df
+    rate_df=pd.DataFrame({'股票名称':name_list,'区间收益率':rate_list,'平均成交量':volume_list})
+    sorted_df=rate_df.sort_values('区间收益率',ascending=False)
+    print(sorted_df)
+    result={}
+    result['股票名称']=name_list
+    result['区间收益率']=rate_list
+    result['平均成交量']=volume_list
+    return df,result

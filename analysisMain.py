@@ -34,6 +34,7 @@ while True:
        saveData.save_json(results,'analysisData.json')
     elif num==2:
         df=loadData.load_data('stockData.csv')
-        df=compare_stock.compare_stock(df)
+        df,compare_result=compare_stock.compare_stock(df)
+        saveData.save_json(compare_result,'compareData.json')
     elif num==3:
         break
