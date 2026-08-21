@@ -18,18 +18,17 @@ while True:
        df=loadData.load_data('stockData.csv')
        stock_name=analysis_input.input_stock("请输入要分析的股票名称：",df)
        stock_df=df[df["stock"]==stock_name]
-       #1.读取数据(数据行数,最高价及日期,最低价及日期,平均价)
+       # 1. Basic stock information analysis（trading days, highest price, lowest price and average price）
        basic_result=analyzeBasic.analyze_basic(stock_df)
-       #2.分析涨跌(上涨天数,下跌天数,上涨比例,最大单日上涨,最大单日下跌)
+       #2.Stock price changement analysis(rising days,decline days,rising percentage,Maximum single-day gain,Maximum single-day decline)
        stock_df,change_result=analyzeChange.analyze_change(stock_df)
-       #3.排序(成交量最大的5天)
+       #3.Stock trading volume analysis(Top 5 days by volume)
        volume_result=analyzeVolume.analyze_volume(stock_df)
-       #4最新价格(最新价格,最新MA5,当前价格与MA5关系)
+       #4.Latest stock price analysis(latest price,latest MA5,comparison btween the two)
        stock_df,latest_result=analyzeLatest.analyze_latest(stock_df)
-       #print(df.to_string(formatters={"pct_change": "{:.2%}".format}))
-       #5画图（图一价格+MA5，图二成交量，图三涨跌幅）
+       #5.Stock chart(price&MA5;volumes;pct_change）
        drawCharts.draw_charts(stock_df)
-       #6保存数据至json文件
+       #6.Save data to json
        results={"股票名称":stock_name,"基本信息":basic_result,"涨跌分析":change_result,"成交量分析":volume_result,"最新行情":latest_result}
        saveData.save_json(results,'analysisData.json')
     elif num==2:
