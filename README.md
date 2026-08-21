@@ -32,7 +32,7 @@ Charts include:
 - Trading volume
 - Daily return rate
 ## Project Structure
-
+```text
 StockAnalysisSystem/
 
 │
@@ -69,7 +69,7 @@ StockAnalysisSystem/
 │   Historical stock dataset
 │
 └── README.md
-
+```
 ## Technologies
 - Python 3
 - Pandas
