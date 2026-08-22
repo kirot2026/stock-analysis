@@ -24,6 +24,7 @@ def compare_stock(df):
     plt.ylabel("涨跌幅")
     plt.xticks(rotation=45)
     plt.axhline(0,linestyle='--')
+    plt.grid(True)
     plt.legend()
     plt.show()
     rate_df=pd.DataFrame({'股票名称':name_list,'区间收益率':rate_list,'平均成交量':volume_list})

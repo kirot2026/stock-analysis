@@ -62,6 +62,10 @@ StockAnalysisSystem/
 ├── drawCharts.py
 │   Data visualization
 │
+├── images
+│   stock_analysis.png
+│   compare_analysis.png
+│
 ├── saveData.py
 │   Save results into JSON
 │
@@ -110,6 +114,8 @@ xxx
 Average price:
 xxx
 
+![stock analysis result](images/stock_analysis.png)
+
 Comparison:
 
 Stock A return: xx%
@@ -120,6 +126,8 @@ Ranking:
 
 1. Stock A
 2. Stock B
+
+![stock comparison result](images/compare_analysis.png)
 
 ## Data Format
 Example CSV:
